@@ -13,7 +13,7 @@ const ids = new Set<string>();
 const posts: string[] = [];
 for (const entry of parsed.posts) {
   const match = typeof entry === "string" && entry.match(/^https:\/\/x\.com\/BlankKouble\/status\/(\d+)$/);
-  if (!match) throw new Error(`invalid post link: ${String(entry)}`);
+  if (!match || match[1].length < 15) throw new Error(`invalid post link: ${String(entry)}`);
   if (ids.has(match[1])) throw new Error(`duplicate status ${match[1]}`);
   ids.add(match[1]);
   posts.push(entry);
