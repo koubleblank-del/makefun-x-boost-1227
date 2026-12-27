@@ -12,11 +12,12 @@ if (!Array.isArray(parsed.posts) || parsed.posts.length === 0 || parsed.posts.le
 const ids = new Set<string>();
 const posts: string[] = [];
 for (const entry of parsed.posts) {
-  const match = typeof entry === "string" && entry.match(/^https:\/\/x\.com\/BlankKouble\/status\/(\d+)$/);
+  const link = typeof entry === "string" ? entry.trim() : "";
+  const match = link.match(/^https:\/\/x\.com\/BlankKouble\/status\/(\d+)$/);
   if (!match || match[1].length < 15) throw new Error(`invalid post link: ${String(entry)}`);
   if (ids.has(match[1])) throw new Error(`duplicate status ${match[1]}`);
   ids.add(match[1]);
-  posts.push(entry);
+  posts.push(link);
 }
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
